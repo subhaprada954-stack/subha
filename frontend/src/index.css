@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --surface: #fffcf5;
+  --ink: #111827;
+  --agro-dark: #14532d;
+  --agro-green: #16a34a;
+  --voice-blue: #1d4ed8;
+  --warn-amber: #d97706;
+  --urgent-red: #dc2626;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Noto Sans Telugu", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+  touch-action: manipulation;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes sound-bar {
+  0%, 100% {
+    height: 12px;
+  }
+  50% {
+    height: 36px;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.animate-sound-bar {
+  animation: sound-bar 0.85s ease-in-out infinite;
+}
+
+.sunlight-card {
+  box-shadow: 0 6px 0 rgba(17, 24, 39, 0.14), 0 12px 24px rgba(17, 24, 39, 0.08);
+}
+
+.sunlight-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(17, 24, 39, 0.14);
+}

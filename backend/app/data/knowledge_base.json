@@ -1,0 +1,1651 @@
+{
+  "version": "1.0.0",
+  "kcc_number": "1800-180-1551",
+  "updated_at": "2026-12-28T00:00:00+00:00",
+  "safety_checklist": [
+    {
+      "step_number": 1,
+      "image_url": "/images/safe_gloves.png",
+      "is_safety_step": true,
+      "spoken_text": {
+        "te": "మందు కలిపేటప్పుడు చేతులకు గ్లౌజులు తప్పక వేసుకోండి.",
+        "hi": "दवाई मिलाते समय हाथों में दस्ताने ज़रूर पहनें।",
+        "en": "Always wear gloves when mixing or handling spray."
+      }
+    },
+    {
+      "step_number": 2,
+      "image_url": "/images/safe_mask.png",
+      "is_safety_step": true,
+      "spoken_text": {
+        "te": "ముక్కు మరియు నోటిపై మాస్క్ లేదా శుభ్రమైన గుడ్డ కట్టుకోండి.",
+        "hi": "नाक और मुँह पर मास्क या साफ़ कपड़ा बाँधें।",
+        "en": "Cover your nose and mouth with a mask or clean cloth."
+      }
+    },
+    {
+      "step_number": 3,
+      "image_url": "/images/safe_goggles.png",
+      "is_safety_step": true,
+      "spoken_text": {
+        "te": "కళ్లకు అద్దాలు మరియు పొడవు చేతుల చొక్కా వేసుకోండి.",
+        "hi": "आँखों पर चश्मा और पूरी बाँह के कपड़े पहनें।",
+        "en": "Wear eye protection and full-sleeve clothes."
+      }
+    },
+    {
+      "step_number": 4,
+      "image_url": "/images/safe_wind.png",
+      "is_safety_step": true,
+      "spoken_text": {
+        "te": "గాలి వీచే దిశలోనే పిచికారీ చేయండి. గాలికి ఎదురుగా చేయకండి.",
+        "hi": "हवा की दिशा में ही छिड़काव करें। हवा के सामने खड़े न हों।",
+        "en": "Spray along the wind direction, never into the wind."
+      }
+    },
+    {
+      "step_number": 5,
+      "image_url": "/images/safe_children.png",
+      "is_safety_step": true,
+      "spoken_text": {
+        "te": "మందు డబ్బాలను పిల్లలు, పశువులు మరియు తాగునీటికి దూరంగా ఉంచండి.",
+        "hi": "दवाई के डिब्बे बच्चों, जानवरों और पीने के पानी से दूर रखें।",
+        "en": "Keep spray bottles far from children, animals, and drinking water."
+      }
+    },
+    {
+      "step_number": 6,
+      "image_url": "/images/safe_wash.png",
+      "is_safety_step": true,
+      "spoken_text": {
+        "te": "పని పూర్తయ్యాక చేతులు, ముఖం సబ్బుతో బాగా కడుక్కోండి.",
+        "hi": "काम के बाद हाथ और मुँह साबुन से अच्छी तरह धोएँ।",
+        "en": "Wash your hands and face well with soap after finishing."
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "seed_rot_damping_off",
+      "type": "disease",
+      "stage": ["seed", "seedling"],
+      "plant_parts": ["seed", "seedling", "root"],
+      "urgency": "red",
+      "photo_url": "/images/dis_seed_rot.png",
+      "symptom_clue_photo_url": "/images/dis_seed_rot.png",
+      "name": {
+        "te": "విత్తన కుళ్లు / నారు కుళ్లు (డ్యాంపింగ్ ఆఫ్)",
+        "hi": "बीज सड़न / आर्द्रगलन (डैम्पिंग ऑफ)",
+        "en": "Seed Rot and Damping-Off"
+      },
+      "short_summary": {
+        "te": "తడి ఎక్కువగా ఉండటం వల్ల విత్తనాలు మొలకెత్తవు లేదా లేత మొక్కలు నేల దగ్గర కుళ్లి పడిపోతాయి.",
+        "hi": "ज़्यादा नमी से बीज सड़ जाते हैं या नन्हे पौधे ज़मीन के पास से सड़कर गिर जाते हैं।",
+        "en": "Wet soil causes seeds to rot or young seedlings to fall over at the soil line."
+      },
+      "visual_keywords": ["rotting seed", "collapsed seedling", "mushy stem base", "waterlogged soil", "poor germination", "damping off"],
+      "symptom_questions": [
+        {
+          "id": "q_seed_rot_fall",
+          "text": {
+            "te": "లేత మొక్కలు నేల దగ్గర కుళ్లి కింద పడిపోతున్నాయా?",
+            "hi": "क्या नन्हे पौधे मिट्टी के पास से सड़कर गिर रहे हैं?",
+            "en": "Are young seedlings rotting and falling at the soil line?"
+          },
+          "image_url": "/images/dis_seed_rot.png",
+          "weight": 2.0
+        },
+        {
+          "id": "q_seed_rot_wet",
+          "text": {
+            "te": "పొలంలో నీరు ఎక్కువగా నిలిచి ఉందా?",
+            "hi": "क्या खेत में बहुत पानी जमा है?",
+            "en": "Is the soil too wet or holding standing water?"
+          },
+          "image_url": "/images/step_water.png",
+          "weight": 1.4
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పొలంలో నిలిచిన నీటిని వెంటనే బయటకు తీయండి.",
+            "hi": "खेत में जमा पानी को तुरंत बाहर निकालें।",
+            "en": "Drain standing water from the field immediately."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_seed_clean.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "కుళ్లిన విత్తనాలు, చనిపోయిన మొక్కలను తొలగించి శుభ్రమైన విత్తనాలు వాడండి.",
+            "hi": "सड़े बीज और मरे पौधे हटा दें, और साफ़ प्रमाणित बीज इस्तेमाल करें।",
+            "en": "Remove rotted seedlings and use clean, healthy seeds for gap filling."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "విత్తన శుద్ధి మందు కోసం 1800-180-1551 కు కాల్ చేసి అధికారిని అడగండి.",
+            "hi": "बीज उपचार दवाई के लिए 1800-180-1551 पर कॉल करके अधिकारी से पूछें।",
+            "en": "Call 1800-180-1551 before applying any seed treatment fungicide."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_seed_drain",
+          "name": {
+            "te": "నీటి పారుదల సరిచేయడం",
+            "hi": "जल निकासी सुधारें",
+            "en": "Improve soil drainage"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard cultural practice",
+          "spoken_text": {
+            "te": "మొక్కల దగ్గర నీరు నిలవకుండా కాలువలు తీసి గాలి తగిలేలా చేయండి.",
+            "hi": "पौधों के पास पानी न जमने दें और मिट्टी में हवा आने दें।",
+            "en": "Open small channels so excess water drains away from seedlings."
+          }
+        },
+        {
+          "id": "tr_seed_fungicide",
+          "name": {
+            "te": "సిఫార్సు చేసిన విత్తన శుద్ధి శిలీంద్రనాశిని",
+            "hi": "अनुशंसित बीज उपचार फफूँदनाशक",
+            "en": "Recommended seed-treatment fungicide"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Dose varies by formulation and region",
+          "spoken_text": {
+            "te": "వ్యవసాయ అధికారి సలహా తర్వాతే విత్తన శుద్ధి మందు వాడండి.",
+            "hi": "कृषि अधिकारी की सलाह के बाद ही बीज उपचार दवाई लगाएँ।",
+            "en": "Use a seed-treatment fungicide only after officer advice."
+          }
+        }
+      ],
+      "escalate_when": ["widespread_germination_failure", "chemical_dosage_requested"]
+    },
+    {
+      "id": "seedling_blight",
+      "type": "disease",
+      "stage": ["seedling"],
+      "plant_parts": ["seedling", "stem", "leaf"],
+      "urgency": "yellow",
+      "photo_url": "/images/dis_seedling_blight.png",
+      "symptom_clue_photo_url": "/images/dis_seedling_blight.png",
+      "name": {
+        "te": "నారు మచ్చ / సీడ్లింగ్ బ్లైట్",
+        "hi": "पौध झुलसा (सीडलिंग ब्लाइट)",
+        "en": "Seedling Blight"
+      },
+      "short_summary": {
+        "te": "లేత మొక్కల కాండం మరియు ఆకులపై గోధుమ రంగు మచ్చలు కనిపిస్తాయి.",
+        "hi": "नन्हे पौधों के तने और पत्तों पर भूरे रंग के धब्बे दिखते हैं।",
+        "en": "Young seedlings show dark brown spots on the stem and first leaves."
+      },
+      "visual_keywords": ["brown stem lesion", "seedling leaf spot", "weak seedling", "withered sprout"],
+      "symptom_questions": [
+        {
+          "id": "q_sblight_stem",
+          "text": {
+            "te": "లేత కాండంపై ముదురు గోధుమ రంగు మచ్చలు ఉన్నాయా?",
+            "hi": "क्या नन्हे तने पर गहरे भूरे धब्बे हैं?",
+            "en": "Do young stems have dark brown patches?"
+          },
+          "image_url": "/images/dis_seedling_blight.png",
+          "weight": 1.8
+        },
+        {
+          "id": "q_sblight_cool",
+          "text": {
+            "te": "ఇటీవల చల్లని లేదా తేమతో కూడిన వాతావరణం ఉందా?",
+            "hi": "क्या हाल में मौसम ठंडा और नमी वाला रहा है?",
+            "en": "Has the weather been cool and damp recently?"
+          },
+          "image_url": "/images/step_water.png",
+          "weight": 1.0
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వ్యాధి సోకిన లేత మొక్కలను మెల్లగా తొలగించి పొలం బయట వేయండి.",
+            "hi": "बीमार नन्हे पौधों को धीरे से निकालकर खेत से दूर फेंकें।",
+            "en": "Carefully remove badly affected seedlings away from the field."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "నీరు ఎక్కువగా పెట్టకండి. ఎండ మరియు గాలి తగిలేలా చూడండి.",
+            "hi": "ज़्यादा पानी न दें। धूप और हवा पौधों तक पहुँचने दें।",
+            "en": "Avoid over-watering and keep soil loose for airflow."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "మచ్చలు పెరిగితే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "धब्बे बढ़ें तो 1800-180-1551 पर कॉल करें।",
+            "en": "Call 1800-180-1551 if the spots spread quickly."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_sblight_cultural",
+          "name": {
+            "te": "నీటి నియంత్రణ మరియు కలుపు తొలగింపు",
+            "hi": "पानी कम करें और खरपतवार हटाएँ",
+            "en": "Reduce moisture and remove weeds"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard cultural practice",
+          "spoken_text": {
+            "te": "పొలంలోని కలుపు తీసి, నీటి పారుదల సరిచేయండి.",
+            "hi": "खेत से खरपतवार हटाएँ और पानी जमने न दें।",
+            "en": "Remove weeds around seedlings and stop excess watering."
+          }
+        },
+        {
+          "id": "tr_sblight_chem",
+          "name": {
+            "te": "నిపుణుడు సిఫార్సు చేసిన శిలీంద్రనాశిని",
+            "hi": "विशेषज्ञ द्वारा बताया फफूँदनाशक",
+            "en": "Officer-recommended fungicide"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Requires agronomist dose verification",
+          "spoken_text": {
+            "te": "మందు పేరు, మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "दवाई का नाम और मात्रा अधिकारी से पूछें।",
+            "en": "Confirm the product and exact dose with the officer."
+          }
+        }
+      ],
+      "escalate_when": ["spreading_rapidly"]
+    },
+    {
+      "id": "bacterial_blight",
+      "type": "disease",
+      "stage": ["vegetative", "flowering_boll"],
+      "plant_parts": ["leaf", "stem", "boll"],
+      "urgency": "yellow",
+      "photo_url": "/images/dis_bacterial_blight.png",
+      "symptom_clue_photo_url": "/images/dis_bacterial_blight.png",
+      "name": {
+        "te": "బ్యాక్టీరియల్ బ్లైట్ (కోణాకార ఆకు మచ్చ)",
+        "hi": "जीवाणु झुलसा (कोणीय पत्ती धब्बा)",
+        "en": "Bacterial Blight (Angular Leaf Spot)"
+      },
+      "short_summary": {
+        "te": "ఆకులపై కోణాల ఆకారంలో నల్లని తడి మచ్చలు కనిపించి, కాండం మరియు కాయలకు పాకుతాయి.",
+        "hi": "पत्तों पर कोनेदार काले गीले धब्बे दिखते हैं जो तने और टिंडे तक फैल सकते हैं।",
+        "en": "Angular dark, water-soaked spots appear on leaves and can spread to stems and bolls."
+      },
+      "visual_keywords": ["angular leaf spot", "water soaked lesion", "black arm stem", "dark vein spot", "bacterial blight"],
+      "symptom_questions": [
+        {
+          "id": "q_bb_angular",
+          "text": {
+            "te": "ఆకులపై ఈనెల మధ్య కోణాల ఆకారంలో నల్లని తడి మచ్చలు ఉన్నాయా?",
+            "hi": "क्या पत्तों पर नसों के बीच कोनेदार काले या गीले धब्बे हैं?",
+            "en": "Are there angular dark or water-soaked spots between the leaf veins?"
+          },
+          "image_url": "/images/dis_bacterial_blight.png",
+          "weight": 2.2
+        },
+        {
+          "id": "q_bb_stem",
+          "text": {
+            "te": "కాండంపై లేదా కాయలపై నల్లని చారలు కనిపిస్తున్నాయా?",
+            "hi": "क्या तने या टिंडे पर काले धब्बे या धारियाँ दिख रही हैं?",
+            "en": "Do stems or bolls show dark sunken spots or black streaks?"
+          },
+          "image_url": "/images/part_stem.png",
+          "weight": 1.3
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "బాగా పాడైన ఆకులను తెంపి పొలం నుండి దూరంగా తీసేయండి.",
+            "hi": "बहुत खराब पत्तों को तोड़कर खेत से दूर हटाएँ।",
+            "en": "Pluck heavily infected leaves and remove them from the field."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "ఆకులు తడిగా ఉన్నప్పుడు పొలంలో తిరగకండి. వ్యాధి త్వరగా పాకుతుంది.",
+            "hi": "पत्ते गीले होने पर खेत में न घूमें, वरना रोग और फैलेगा।",
+            "en": "Avoid walking through the field when leaves are wet."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "కాయలకు పాకితే వెంటనే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "यदि टिंडों पर फैल जाए तो तुरंत 1800-180-1551 पर कॉल करें।",
+            "en": "Call 1800-180-1551 immediately if spots spread to bolls."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_bb_clean",
+          "name": {
+            "te": "పాడైన ఆకులు, కాయల తొలగింపు",
+            "hi": "संक्रमित पत्ते और टिंडे हटाएँ",
+            "en": "Remove infected leaves and debris"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard sanitation practice",
+          "spoken_text": {
+            "te": "తడి ఆకులను తాకకుండా పాడైన భాగాలను తొలగించి నాశనం చేయండి.",
+            "hi": "सूखे मौसम में खराब हिस्से तोड़कर नष्ट करें।",
+            "en": "Remove infected plant parts during dry hours to slow spread."
+          }
+        },
+        {
+          "id": "tr_bb_copper",
+          "name": {
+            "te": "అధికారి సూచించిన బ్యాక్టీరియా నియంత్రణ మందు",
+            "hi": "अधिकारी द्वारा बताई जीवाणु नियंत्रण दवाई",
+            "en": "Officer-prescribed bactericide spray"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Needs local agronomist review before dosing",
+          "spoken_text": {
+            "te": "సరైన మందు మోతాదు కోసం నిపుణుడిని సంప్రదించండి.",
+            "hi": "सही मात्रा के लिए विशेषज्ञ से पूछें।",
+            "en": "Check with an officer before spraying any bactericide."
+          }
+        }
+      ],
+      "escalate_when": ["boll_infection", "stem_black_arm"]
+    },
+    {
+      "id": "alternaria_leaf_spot",
+      "type": "disease",
+      "stage": ["vegetative", "flowering_boll"],
+      "plant_parts": ["leaf"],
+      "urgency": "green",
+      "photo_url": "/images/dis_alternaria.png",
+      "symptom_clue_photo_url": "/images/dis_alternaria.png",
+      "name": {
+        "te": "ఆల్టర్నేరియా ఆకు మచ్చ",
+        "hi": "अल्टरनेरिया पत्ती धब्बा",
+        "en": "Alternaria Leaf Spot"
+      },
+      "short_summary": {
+        "te": "పాత ఆకులపై వలయాకారపు గోధుమ మచ్చలు (టార్గెట్ రింగ్స్) కనిపిస్తాయి.",
+        "hi": "पुराने पत्तों पर गोल छल्ले जैसे भूरे धब्बे बन जाते हैं।",
+        "en": "Round brown spots with ring circles appear mainly on older leaves."
+      },
+      "visual_keywords": ["concentric rings", "round brown leaf spot", "target spot", "older leaves yellowing"],
+      "symptom_questions": [
+        {
+          "id": "q_alt_rings",
+          "text": {
+            "te": "ఆకులపై గుండ్రని గోధుమ రంగు మచ్చలు, వాటిలో వలయాలు కనిపిస్తున్నాయా?",
+            "hi": "क्या पत्तों पर गोल भूरे धब्बों के अंदर छल्ले जैसे निशान हैं?",
+            "en": "Are there round brown spots with ring patterns on the leaves?"
+          },
+          "image_url": "/images/dis_alternaria.png",
+          "weight": 2.2
+        },
+        {
+          "id": "q_alt_old",
+          "text": {
+            "te": "ముందుగా కింది పాత ఆకులపై మచ్చలు వచ్చాయా?",
+            "hi": "क्या पहले नीचे के पुराने पत्तों पर धब्बे आए हैं?",
+            "en": "Did the spots start on the lower older leaves?"
+          },
+          "image_url": "/images/part_leaf.png",
+          "weight": 1.2
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "కింద పడిన ఎండు ఆకులను ఏరి శుభ్రం చేయండి.",
+            "hi": "नीचे गिरे सूखे पत्ते इकट्ठा करके हटा दें।",
+            "en": "Collect and remove fallen spotted leaves from the soil."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "మొక్కలకు తగినంత బలం మరియు సమయానికి నీరు ఇవ్వండి.",
+            "hi": "पौधों को सही पोषण और संतुलित पानी दें।",
+            "en": "Keep plants well nourished and avoid water stress."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_photo.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వారం తర్వాత మళ్ళీ ఫోటో తీసి తనిఖీ చేయండి.",
+            "hi": "एक हफ्ते बाद फिर से फोटो लेकर जाँच करें।",
+            "en": "Watch the crop and check again with a photo next week."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_alt_sanitation",
+          "name": {
+            "te": "పొలం శుభ్రత మరియు పర్యవేక్షణ",
+            "hi": "खेत की सफ़ाई और निगरानी",
+            "en": "Field sanitation and regular monitoring"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard cultural practice",
+          "spoken_text": {
+            "te": "పాత వ్యాధి ఆకులను తీసివేసి, కొత్త ఆకులను రోజూ గమనించండి.",
+            "hi": "पुराने बीमार पत्ते हटाएँ और नए पत्तों पर नज़र रखें।",
+            "en": "Remove heavily spotted old leaves and monitor upper leaves."
+          }
+        },
+        {
+          "id": "tr_alt_fungicide",
+          "name": {
+            "te": "అవసరమైతే అధికారి సూచించిన శిలీంద్రనాశిని",
+            "hi": "ज़रूरत हो तो अधिकारी द्वारा बताया फफूँदनाशक",
+            "en": "Fungicide if advised by agricultural officer"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Requires agronomist verification",
+          "spoken_text": {
+            "te": "మచ్చలు ఎక్కువైతేనే అధికారి సలహాతో మందు వాడండి.",
+            "hi": "धब्बे ज़्यादा बढ़ें तभी अधिकारी से पूछकर दवाई लें।",
+            "en": "Only spray a fungicide if advised with the exact dose by an officer."
+          }
+        }
+      ],
+      "escalate_when": ["defoliation_above_25_percent"]
+    },
+    {
+      "id": "grey_mildew",
+      "type": "disease",
+      "stage": ["vegetative", "flowering_boll"],
+      "plant_parts": ["leaf"],
+      "urgency": "yellow",
+      "photo_url": "/images/dis_grey_mildew.png",
+      "symptom_clue_photo_url": "/images/dis_grey_mildew.png",
+      "name": {
+        "te": "బూడిద తెగులు (దహియా)",
+        "hi": "धब्बेदार सफ़ेद रोग (दहिया / ग्रे मिल्ड्यू)",
+        "en": "Grey Mildew (Dahiya)"
+      },
+      "short_summary": {
+        "te": "ఆకుల అడుగు భాగంలో తెల్లని పొడి లేదా బూడిద రంగు మచ్చలు కనిపిస్తాయి.",
+        "hi": "पत्तों के नीचे सफ़ेद पाउडर या राखी जैसे धब्बे दिखाई देते हैं।",
+        "en": "White powdery or greyish patches appear on the underside of leaves."
+      },
+      "visual_keywords": ["white powder underside", "grey mildew", "dahiya", "frosted leaf", "yellow upper leaf"],
+      "symptom_questions": [
+        {
+          "id": "q_gm_powder",
+          "text": {
+            "te": "ఆకు అడుగు భాగంలో తెల్లని పొడి లాంటి మచ్చ ఉందా?",
+            "hi": "क्या पत्ते के नीचे सफ़ेद पाउडर जैसा लगा हुआ है?",
+            "en": "Is there white powdery growth underneath the leaf?"
+          },
+          "image_url": "/images/dis_grey_mildew.png",
+          "weight": 2.4
+        },
+        {
+          "id": "q_gm_drop",
+          "text": {
+            "te": "ఆకులు పసుపు రంగులోకి మారి రాలిపోతున్నాయా?",
+            "hi": "क्या पत्ते पीले होकर झड़ रहे हैं?",
+            "en": "Are affected leaves turning yellow and dropping?"
+          },
+          "image_url": "/images/part_leaf.png",
+          "weight": 1.1
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పొలంలోని కలుపు తీసి, మొక్కల మధ్య గాలి తగిలేలా చూడండి.",
+            "hi": "खरपतवार हटाएँ ताकि पौधों के बीच हवा आती-जाती रहे।",
+            "en": "Clear weeds so air flows freely between cotton rows."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_burn_debris.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పడిపోయిన తెల్లని మచ్చల ఆకులను పొలం నుండి దూరంగా తీసేయండి.",
+            "hi": "गिरे हुए सफ़ेद धब्बे वाले पत्तों को खेत से दूर हटाएँ।",
+            "en": "Remove heavily dusted fallen leaves from the plot."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "మందు మోతాదు కోసం 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "दवाई की मात्रा के लिए 1800-180-1551 पर कॉल करें।",
+            "en": "Call 1800-180-1551 for safe spray advice."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_gm_airflow",
+          "name": {
+            "te": "గాలి ప్రసరణ మరియు కలుపు నియంత్రణ",
+            "hi": "हवा का बहाव और सफ़ाई",
+            "en": "Improve airflow and reduce humidity"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard cultural practice",
+          "spoken_text": {
+            "te": "కలుపు తీసి సాయంత్రం నీరు పెట్టకుండా ఉదయం వేళ నీరు పెట్టండి.",
+            "hi": "खरपतवार हटाएँ और सुबह के समय पानी दें।",
+            "en": "Clear weeds and irrigate in the morning rather than late evening."
+          }
+        },
+        {
+          "id": "tr_gm_fungicide",
+          "name": {
+            "te": "అధికారి సిఫార్సు చేసిన బూడిద తెగులు మందు",
+            "hi": "अधिकारी द्वारा बताई दहिया रोग की दवाई",
+            "en": "Officer-advised mildew fungicide"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Needs agronomist verification",
+          "spoken_text": {
+            "te": "మందు వాడే ముందు అధికారిని మోతాదు అడగండి.",
+            "hi": "छिड़काव से पहले अधिकारी से सही मात्रा पूछें।",
+            "en": "Ask the officer for the verified dosage before spraying."
+          }
+        }
+      ],
+      "escalate_when": ["rapid_leaf_drop"]
+    },
+    {
+      "id": "cotton_leaf_curl",
+      "type": "disease",
+      "stage": ["vegetative", "flowering_boll"],
+      "plant_parts": ["leaf", "stem"],
+      "urgency": "red",
+      "photo_url": "/images/dis_leaf_curl.png",
+      "symptom_clue_photo_url": "/images/dis_leaf_curl.png",
+      "name": {
+        "te": "ఆకు ముడుత వైరస్ వ్యాధి (CLCuD)",
+        "hi": "पत्ता मरोड़ विषाणु रोग (लीफ कर्ल)",
+        "en": "Cotton Leaf Curl Disease"
+      },
+      "short_summary": {
+        "te": "ఆకులు గిన్నెలా పైకి లేదా కిందికి ముడుచుకుని, ఈనెలు లావుగా అవుతాయి. ఇది తెల్లదోమ వల్ల పాకుతుంది.",
+        "hi": "पत्ते ऊपर या नीचे मुड़कर कटोरी जैसे हो जाते हैं और नसें मोटी हो जाती हैं। यह सफ़ेद मक्खी से फैलता है।",
+        "en": "Leaves curl like cups with thickened veins. It is spread by whiteflies."
+      },
+      "visual_keywords": ["curling leaves", "thickened veins", "cup shaped leaf", "stunted plant", "leaf curl virus"],
+      "symptom_questions": [
+        {
+          "id": "q_clc_curl",
+          "text": {
+            "te": "ఆకులు గిన్నెలా ముడుచుకుని ఈనెలు లావుగా అయ్యాయా?",
+            "hi": "क्या पत्ते कटोरी की तरह मुड़ गए हैं और नसें मोटी हो गई हैं?",
+            "en": "Are the leaves curled like cups with thick veins?"
+          },
+          "image_url": "/images/dis_leaf_curl.png",
+          "weight": 2.4
+        },
+        {
+          "id": "q_clc_whitefly",
+          "text": {
+            "te": "ఆకుల కింద చిన్న తెల్ల దోమలు ఎగురుతున్నాయా?",
+            "hi": "क्या पत्तों के नीचे छोटी सफ़ेद मक्खियाँ उड़ रही हैं?",
+            "en": "Do you see tiny white flies under the leaves?"
+          },
+          "image_url": "/images/pest_whitefly.png",
+          "weight": 1.6
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పూర్తిగా ముడుచుకున్న వ్యాధి మొక్కలను తీసి పొలం బయట నాశనం చేయండి.",
+            "hi": "पूरी तरह मुड़े हुए बीमार पौधों को उखाड़कर दूर नष्ट करें।",
+            "en": "Uproot severely curled virus-affected plants early to protect healthy ones."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_trap.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "తెల్లదోమలను పట్టుకోవడానికి పొలంలో పసుపు జిగురు అట్టలు పెట్టండి.",
+            "hi": "सफ़ेद मक्खी पकड़ने के लिए खेत में पीले चिपचिपे कार्ड लगाएँ।",
+            "en": "Place yellow sticky traps across the field to catch whiteflies."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "ఇది వైరస్ వ్యాధి. వెంటనే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "यह विषाणु रोग है। तुरंत 1800-180-1551 पर कॉल करें।",
+            "en": "This is an urgent viral disease. Call 1800-180-1551 right away."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_clc_trap",
+          "name": {
+            "te": "పసుపు జిగురు అట్టలు మరియు కలుపు తొలగింపు",
+            "hi": "पीले चिपचिपे ट्रैप और खरपतवार सफ़ाई",
+            "en": "Yellow sticky traps and weed control"
+          },
+          "category": "biological",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Safe non-chemical vector management",
+          "spoken_text": {
+            "te": "తెల్లదోమను తగ్గించడానికి పసుపు జిగురు అట్టలు మరియు కలుపు తొలగింపు చేయండి.",
+            "hi": "सफ़ेद मक्खी कम करने के लिए पीले चिपचिपे ट्रैप लगाएँ।",
+            "en": "Use yellow sticky traps and remove host weeds around bunds."
+          }
+        },
+        {
+          "id": "tr_clc_neem",
+          "name": {
+            "te": "వేప నూనె ఆధారిత పిచికారీ",
+            "hi": "नीम तेल आधारित छिड़काव",
+            "en": "Neem-based botanical spray"
+          },
+          "category": "biological",
+          "is_chemical": false,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Verify local dilution guidance with KCC",
+          "spoken_text": {
+            "te": "వేప నూనె మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "नीम तेल की मात्रा अधिकारी से पूछें।",
+            "en": "Ask the officer for the right neem spray dilution."
+          }
+        }
+      ],
+      "escalate_when": ["always_red_urgency", "viral_disease"]
+    },
+    {
+      "id": "fusarium_wilt",
+      "type": "disease",
+      "stage": ["vegetative", "flowering_boll"],
+      "plant_parts": ["stem", "root", "leaf"],
+      "urgency": "red",
+      "photo_url": "/images/dis_fusarium_wilt.png",
+      "symptom_clue_photo_url": "/images/dis_fusarium_wilt.png",
+      "name": {
+        "te": "ఫ్యుసేరియం ఎండు తెగులు (విల్ట్)",
+        "hi": "फ्यूज़ेरियम उकठा रोग (विल्ट)",
+        "en": "Fusarium Wilt"
+      },
+      "short_summary": {
+        "te": "మొక్కలు పసుపు రంగులోకి మారి వాడిపోతాయి. కాండం కోసి చూస్తే లోపల గోధుమ చారలు కనిపిస్తాయి.",
+        "hi": "पौधा पीला होकर मुरझा जाता है। तना काटने पर अंदर भूरी धारियाँ दिखती हैं।",
+        "en": "Plants yellow and wilt. Cutting the lower stem shows dark brown streaks inside."
+      },
+      "visual_keywords": ["wilting plant", "brown ring inside stem", "yellowing one side", "vascular wilt", "drooping leaves"],
+      "symptom_questions": [
+        {
+          "id": "q_fw_wilt",
+          "text": {
+            "te": "నీరు ఉన్నా కూడా మొక్క ఆకులు పసుపుగా మారి వాడిపోతున్నాయా?",
+            "hi": "क्या पानी होने पर भी पौधे के पत्ते पीले होकर मुरझा रहे हैं?",
+            "en": "Are leaves turning yellow and drooping even with moist soil?"
+          },
+          "image_url": "/images/dis_fusarium_wilt.png",
+          "weight": 2.0
+        },
+        {
+          "id": "q_fw_stem",
+          "text": {
+            "te": "కింది కాండం కోసి చూస్తే లోపల గోధుమ రంగు చార ఉందా?",
+            "hi": "क्या निचला तना काटने पर अंदर भूरी रेखा दिख रही है?",
+            "en": "When you split the lower stem, is it brown inside?"
+          },
+          "image_url": "/images/part_stem.png",
+          "weight": 2.2
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వాడిపోయి చనిపోయిన మొక్కలను వేరుతో సహా తీసి దూరంగా పారవేయండి.",
+            "hi": "सूखे और मरे हुए पौधे जड़ समेत निकालकर दूर नष्ट करें।",
+            "en": "Carefully remove wilted dead plants with roots and keep them out of the field."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వ్యాధి ఉన్న పొలం నుండి నీరు ఆరోగ్యకరమైన పొలానికి వెళ్లకుండా ఆపండి.",
+            "hi": "बीमार हिस्से का पानी अच्छे पौधों की तरफ न बहने दें।",
+            "en": "Avoid letting irrigation water flow from wilted patches to healthy rows."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వెంటనే 1800-180-1551 కు కాల్ చేసి వ్యవసాయ అధికారి సలహా తీసుకోండి.",
+            "hi": "तुरंत 1800-180-1551 पर कॉल करके कृषि अधिकारी से सलाह लें।",
+            "en": "Call 1800-180-1551 urgently for soil and resistant-variety advice."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_fw_cultural",
+          "name": {
+            "te": "పంట మార్పిడి మరియు తట్టుకునే రకాల ఎంపిక",
+            "hi": "फ़सल चक्र और सहनशील किस्मों का चुनाव",
+            "en": "Crop rotation and wilt-tolerant seeds next season"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard soil-borne disease management",
+          "spoken_text": {
+            "te": "వచ్చే సీజన్‌లో అదే పొలంలో పత్తి కాకుండా వేరే పంట వేయండి.",
+            "hi": "अगले मौसम में उसी खेत में दूसरी फ़सल उगाएँ।",
+            "en": "Rotate cotton with another crop next season and ask for wilt-tolerant seeds."
+          }
+        },
+        {
+          "id": "tr_fw_drench",
+          "name": {
+            "te": "మట్టిలో పోసే శిలీంద్రనాశిని (అధికారి సలహా)",
+            "hi": "मिट्टी उपचार फफूँदनाशक (अधिकारी सलाह)",
+            "en": "Soil-drench treatment (expert review)"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Dosage withheld pending expert verification",
+          "spoken_text": {
+            "te": "మట్టి మందు మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "मिट्टी दवाई की मात्रा अधिकारी से पूछें।",
+            "en": "Do not apply a soil drench without exact officer guidance."
+          }
+        }
+      ],
+      "escalate_when": ["always_red_urgency", "soil_borne_wilt"]
+    },
+    {
+      "id": "root_rot",
+      "type": "disease",
+      "stage": ["seedling", "vegetative"],
+      "plant_parts": ["root", "stem"],
+      "urgency": "red",
+      "photo_url": "/images/dis_root_rot.png",
+      "symptom_clue_photo_url": "/images/dis_root_rot.png",
+      "name": {
+        "te": "వేరు కుళ్లు తెగులు (రూట్ రాట్)",
+        "hi": "जड़ सड़न रोग (रूट रॉट)",
+        "en": "Root Rot"
+      },
+      "short_summary": {
+        "te": "మొక్క అకస్మాత్తుగా ఎండిపోతుంది. వేరు పై తొక్క ఊడిపోయి నల్లగా కుళ్ళిపోతుంది.",
+        "hi": "पौधा अचानक सूख जाता है। जड़ की छाल उतर जाती है और जड़ काली पड़कर सड़ती है।",
+        "en": "Plants dry suddenly. Pulling them up shows soft, dark, shredded roots."
+      },
+      "visual_keywords": ["rotted root", "black shredded root", "bark peeling root", "sudden wilt patch", "root rot"],
+      "symptom_questions": [
+        {
+          "id": "q_rr_pull",
+          "text": {
+            "te": "మొక్కను లాగితే సులభంగా ఊడిపోయి వేర్లు నల్లగా కుళ్లి ఉన్నాయా?",
+            "hi": "क्या पौधा आसानी से उखड़ जाता है और जड़ें काली-सड़ी हैं?",
+            "en": "Does the plant pull out easily with dark, rotted roots?"
+          },
+          "image_url": "/images/dis_root_rot.png",
+          "weight": 2.4
+        },
+        {
+          "id": "q_rr_patch",
+          "text": {
+            "te": "పొలంలో వలయాలుగా అక్కడక్కడ మొక్కలు ఎండిపోతున్నాయా?",
+            "hi": "क्या खेत में गोल-गोल हिस्सों में पौधे अचानक सूख रहे हैं?",
+            "en": "Are plants drying suddenly in circular patches?"
+          },
+          "image_url": "/images/part_root.png",
+          "weight": 1.4
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "చనిపోయిన మొక్కలను వెంటనే తీసి పొలం నుండి దూరంగా వేయండి.",
+            "hi": "मरे हुए पौधों को तुरंत निकालकर खेत से दूर करें।",
+            "en": "Remove dead plants quickly so the rot does not spread to nearby roots."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "కుళ్లిన మొక్కల వద్ద నీరు నిలవకుండా చూడండి.",
+            "hi": "सड़े पौधों के पास पानी जमा न होने दें।",
+            "en": "Stop waterlogging around affected patches."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వేరు కుళ్లు ప్రమాదకరం. వెంటనే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "जड़ सड़न गंभीर है। तुरंत 1800-180-1551 पर कॉल करें।",
+            "en": "Root rot is urgent. Call 1800-180-1551 for immediate guidance."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_rr_cultural",
+          "name": {
+            "te": "నీటి పారుదల మరియు ఎండలో దుక్కి",
+            "hi": "जल निकासी और गहरी जुताई",
+            "en": "Drainage improvement and summer deep ploughing"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard cultural control",
+          "spoken_text": {
+            "te": "పొలంలో నీరు నిలవకుండా చేసి, వేసవిలో లోతుగా దున్నుకోండి.",
+            "hi": "खेत में पानी न जमने दें और गर्मियों में गहरी जुताई करें।",
+            "en": "Keep soil drained now and deep-plough the field during summer."
+          }
+        },
+        {
+          "id": "tr_rr_chem",
+          "name": {
+            "te": "వేరు ద్రావణం / శిలీంద్రనాశిని (నిపుణుడు సమీక్ష)",
+            "hi": "जड़ उपचार फफूँदनाशक (विशेषज्ञ जाँच)",
+            "en": "Root-zone fungicide (needs expert review)"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Expert review required before dosing",
+          "spoken_text": {
+            "te": "మందు మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "दवाई की मात्रा अधिकारी से पूछें।",
+            "en": "Ask the agricultural officer before applying any chemical drench."
+          }
+        }
+      ],
+      "escalate_when": ["always_red_urgency", "patch_mortality"]
+    },
+    {
+      "id": "boll_rot",
+      "type": "disease",
+      "stage": ["flowering_boll"],
+      "plant_parts": ["boll"],
+      "urgency": "yellow",
+      "photo_url": "/images/dis_boll_rot.png",
+      "symptom_clue_photo_url": "/images/dis_boll_rot.png",
+      "name": {
+        "te": "కాయ కుళ్లు తెగులు (బాల్ రాట్)",
+        "hi": "टिंडा सड़न रोग (बॉल रॉट)",
+        "en": "Boll Rot"
+      },
+      "short_summary": {
+        "te": "వర్షం మరియు తేమ ఎక్కువగా ఉంటే పత్తి కాయలు గోధుమ లేదా నలుపు రంగులోకి మారి కుళ్ళిపోతాయి.",
+        "hi": "ज़्यादा बारिश और नमी में टिंडे भूरे या काले पड़कर सड़ने लगते हैं।",
+        "en": "Wet, humid weather causes bolls to turn brown, black, or mouldy inside."
+      },
+      "visual_keywords": ["rotten boll", "black mould boll", "mushy cotton pod", "boll not opening", "boll rot"],
+      "symptom_questions": [
+        {
+          "id": "q_br_rot",
+          "text": {
+            "te": "కాయలు నల్లగా లేదా గోధుమ రంగులోకి మారి కుళ్లిపోతున్నాయా?",
+            "hi": "क्या टिंडे काले या भूरे पड़कर सड़ रहे हैं?",
+            "en": "Are the bolls turning dark brown, black, or mouldy?"
+          },
+          "image_url": "/images/dis_boll_rot.png",
+          "weight": 2.3
+        },
+        {
+          "id": "q_br_rain",
+          "text": {
+            "te": "ఇటీవల వర్షాలు ఎక్కువగా పడి పొలంలో తేమ ఉందా?",
+            "hi": "क्या हाल में ज़्यादा बारिश हुई है और खेत में नमी है?",
+            "en": "Has there been heavy rain or high humidity recently?"
+          },
+          "image_url": "/images/step_water.png",
+          "weight": 1.2
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "కుళ్లిన కాయలను వెంటనే కోసి పొలం బయట పారవేయండి.",
+            "hi": "सड़े हुए टिंडों को तोड़कर खेत से दूर फेंकें।",
+            "en": "Pick and remove rotting bolls so healthy bolls stay clean."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పొలంలో నిలిచిన నీటిని తీసివేసి మొక్కల మధ్య గాలి తగిలేలా చేయండి.",
+            "hi": "खेत से जमा पानी निकालें ताकि हवा लग सके।",
+            "en": "Drain standing water and clear lower weeds for airflow."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "చాలా కాయలు కుళ్ళుతుంటే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "अगर कई टिंडे सड़ रहे हैं तो 1800-180-1551 पर कॉल करें।",
+            "en": "Call 1800-180-1551 if many bolls are affected."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_br_clean",
+          "name": {
+            "te": "కుళ్లిన కాయల తొలగింపు మరియు నీటి పారుదల",
+            "hi": "सड़े टिंडे हटाना और जल निकासी",
+            "en": "Remove rotting bolls and drain water"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard cultural practice",
+          "spoken_text": {
+            "te": "కుళ్లిన కాయలను తీసివేసి, పొలాన్ని పొడిగా ఉంచడానికి ప్రయత్నించండి.",
+            "hi": "सड़े टिंडे निकाल दें और खेत में पानी न रुकने दें।",
+            "en": "Dispose of rotting bolls and improve air circulation."
+          }
+        },
+        {
+          "id": "tr_br_chem",
+          "name": {
+            "te": "అధికారి సిఫార్సు చేసిన శిలీంద్రనాశిని",
+            "hi": "अधिकारी द्वारा बताया फफूँदनाशक",
+            "en": "Officer-advised fungicide spray"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Requires agronomist verification",
+          "spoken_text": {
+            "te": "మందు వాడే ముందు అధికారిని మోతాదు అడగండి.",
+            "hi": "दवाई इस्तेमाल करने से पहले अधिकारी से मात्रा पूछें।",
+            "en": "Ask the officer for exact dosing before spraying."
+          }
+        }
+      ],
+      "escalate_when": ["multiple_bolls_rotted"]
+    },
+    {
+      "id": "pink_bollworm",
+      "type": "pest",
+      "stage": ["flowering_boll"],
+      "plant_parts": ["boll"],
+      "urgency": "red",
+      "photo_url": "/images/pest_pink_bollworm.png",
+      "symptom_clue_photo_url": "/images/pest_pink_bollworm.png",
+      "name": {
+        "te": "గులాబీ రంగు పురుగు (పింక్ బాల్‌వార్మ్)",
+        "hi": "गुलाबी सुंडी (पिंक बॉलवॉर्म)",
+        "en": "Pink Bollworm"
+      },
+      "short_summary": {
+        "te": "గులాబీ రంగు పురుగు కాయ లోపలికి వెళ్లి గింజలను మరియు పత్తిని తింటుంది. పువ్వులు గులాబీ మొగ్గలా మూసుకుంటాయి.",
+        "hi": "गुलाबी सुंडी टिंडे के अंदर घुसकर बीज और रूई खाती है। फूल आपस में बंद हो जाते हैं।",
+        "en": "Pink worms bore inside cotton bolls and damage lint and seeds. Flowers may twist shut like rosettes."
+      },
+      "visual_keywords": ["pink worm inside boll", "rosette flower", "exit hole boll", "damaged cotton lint", "pink bollworm"],
+      "symptom_questions": [
+        {
+          "id": "q_pbw_worm",
+          "text": {
+            "te": "కాయ తెరిచి చూస్తే లోపల గులాబీ రంగు పురుగు ఉందా?",
+            "hi": "क्या टिंडा खोलने पर अंदर गुलाबी रंग की सुंडी दिख रही है?",
+            "en": "When you open a boll, is there a small pink worm inside?"
+          },
+          "image_url": "/images/pest_pink_bollworm.png",
+          "weight": 2.6
+        },
+        {
+          "id": "q_pbw_rosette",
+          "text": {
+            "te": "పత్తి పువ్వులు పూర్తిగా విచ్చుకోకుండా గులాబీ మొగ్గలా మూసుకుంటున్నాయా?",
+            "hi": "क्या फूल पूरे खुलने की जगह आपस में बंद (रोसेट) हो रहे हैं?",
+            "en": "Are cotton flowers staying twisted shut like tight rosettes?"
+          },
+          "image_url": "/images/part_boll.png",
+          "weight": 1.7
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_trap.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "మగ పురుగులను పట్టుకోవడానికి పొలంలో ఫెరమోన్ ట్రాప్‌లు పెట్టండి.",
+            "hi": "पतंगों को पकड़ने के लिए खेत में फेरोमोन ट्रैप लगाएँ।",
+            "en": "Install pheromone traps across the field to catch adult moths."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "మూసుకుపోయిన పువ్వులు, పాడైన కాయలను ఏరి నాశనం చేయండి.",
+            "hi": "बंद फूल और खराब टिंडे तोड़कर नष्ट कर दें।",
+            "en": "Collect and destroy rosette flowers and damaged fallen bolls."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "గులాబీ పురుగు తీవ్రమైన సమస్య. వెంటనే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "गुलाबी सुंडी गंभीर कीट है। तुरंत 1800-180-1551 पर कॉल करें।",
+            "en": "Pink bollworm is urgent. Call 1800-180-1551 right away."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_pbw_pheromone",
+          "name": {
+            "te": "ఫెరమోన్ ట్రాప్‌లు మరియు పాడైన కాయల తొలగింపు",
+            "hi": "फेरोमोन ट्रैप और खराब टिंडों की सफ़ाई",
+            "en": "Pheromone traps and rosette flower removal"
+          },
+          "category": "biological",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard IPM monitoring & control",
+          "spoken_text": {
+            "te": "పురుగు సంఖ్యను తగ్గించడానికి ఫెరమోన్ ట్రాప్‌లు పెట్టి, పాడైన కాయలు తీసేయండి.",
+            "hi": "कीट नियंत्रण के लिए फेरोमोन ट्रैप लगाएँ और खराब टिंडे हटाएँ।",
+            "en": "Set up pheromone traps and destroy twisted flowers and damaged bolls."
+          }
+        },
+        {
+          "id": "tr_pbw_insecticide",
+          "name": {
+            "te": "అధికారి సిఫార్సు చేసిన పురుగుమందు",
+            "hi": "अधिकारी द्वारा बताई कीटनाशक दवाई",
+            "en": "Officer-prescribed insecticide"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Mandatory agronomist dosage check",
+          "spoken_text": {
+            "te": "పురుగుమందు పేరు మరియు మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "कीटनाशक का नाम और मात्रा अधिकारी से पूछें।",
+            "en": "Never guess insecticide dose — ask the agricultural officer."
+          }
+        }
+      ],
+      "escalate_when": ["always_red_urgency", "pest_detected_inside_boll"]
+    },
+    {
+      "id": "whitefly",
+      "type": "pest",
+      "stage": ["vegetative", "flowering_boll"],
+      "plant_parts": ["leaf"],
+      "urgency": "yellow",
+      "photo_url": "/images/pest_whitefly.png",
+      "symptom_clue_photo_url": "/images/pest_whitefly.png",
+      "name": {
+        "te": "తెల్ల దోమ (వైట్‌ఫ్లై)",
+        "hi": "सफ़ेद मक्खी (व्हाइटफ्लाई)",
+        "en": "Whitefly"
+      },
+      "short_summary": {
+        "te": "ఆకుల కింద చిన్న తెల్ల దోమలు చేరి రసం పీలుస్తాయి. ఆకులపై జిగురుగా నల్లని మచ్చలు ఏర్పడతాయి.",
+        "hi": "पत्तों के नीचे छोटी सफ़ेद मक्खियाँ रस चूसती हैं और पत्ते चिपचिपे काले पड़ सकते हैं।",
+        "en": "Tiny white flies under leaves suck plant sap and leave sticky black honeydew."
+      },
+      "visual_keywords": ["tiny white flies", "sticky honeydew leaf", "sooty mold black", "whitefly cloud"],
+      "symptom_questions": [
+        {
+          "id": "q_wf_cloud",
+          "text": {
+            "te": "మొక్కను కదిపితే చిన్న తెల్ల దోమలు ఎగురుతున్నాయా?",
+            "hi": "क्या पौधा हिलाने पर छोटी सफ़ेद मक्खियाँ उड़ती हैं?",
+            "en": "Do tiny white flies fly up when you gently shake the leaf?"
+          },
+          "image_url": "/images/pest_whitefly.png",
+          "weight": 2.5
+        },
+        {
+          "id": "q_wf_sticky",
+          "text": {
+            "te": "ఆకులు జిగురుగా లేదా నల్లని పొరలా కనిపిస్తున్నాయా?",
+            "hi": "क्या पत्ते चिपचिपे या काले धब्बों जैसे लग रहे हैं?",
+            "en": "Do the leaves feel sticky or look covered in black soot?"
+          },
+          "image_url": "/images/part_leaf.png",
+          "weight": 1.3
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_trap.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పొలంలో పసుపు జిగురు అట్టలు పెట్టి తెల్లదోమలను అదుపు చేయండి.",
+            "hi": "सफ़ेद मक्खी पकड़ने के लिए पीले चिपचिपे कार्ड लगाएँ।",
+            "en": "Hang yellow sticky traps at plant height to capture whiteflies."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_neem.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వేప నూనె పిచికారీ గురించి వ్యవసాయ అధికారి సలహా తీసుకోండి.",
+            "hi": "नीम तेल छिड़काव के लिए कृषि अधिकारी से मात्रा पूछें।",
+            "en": "Ask the officer about safe neem-based spray to repel whiteflies."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "తెల్లదోమ వైరస్ వ్యాధిని కూడా మోసుకొస్తుంది. ఎక్కువైతే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "सफ़ेद मक्खी पत्ता मरोड़ रोग भी फैलाती है। ज़्यादा हो तो 1800-180-1551 पर कॉल करें।",
+            "en": "Call 1800-180-1551 if whitefly counts rise or leaves start curling."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_wf_trap",
+          "name": {
+            "te": "పసుపు జిగురు అట్టలు",
+            "hi": "पीले चिपचिपे ट्रैप",
+            "en": "Yellow sticky traps"
+          },
+          "category": "biological",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Safe non-chemical IPM tool",
+          "spoken_text": {
+            "te": "పొలంలో పసుపు జిగురు అట్టలు పెట్టండి.",
+            "hi": "खेत में पीले चिपचिपे कार्ड लगाएँ।",
+            "en": "Use yellow sticky traps to trap whiteflies safely."
+          }
+        },
+        {
+          "id": "tr_wf_chem",
+          "name": {
+            "te": "అధికారి సూచించిన రసం పీల్చే పురుగు మందు",
+            "hi": "अधिकारी द्वारा बताई रस चूसक कीट दवाई",
+            "en": "Officer-advised sucking-pest spray"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Requires agronomist verification",
+          "spoken_text": {
+            "te": "మందు మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "दवाई की मात्रा अधिकारी से पूछें।",
+            "en": "Confirm the safe chemical option and dose with the officer."
+          }
+        }
+      ],
+      "escalate_when": ["leaves_begin_curling"]
+    },
+    {
+      "id": "aphids_jassids",
+      "type": "pest",
+      "stage": ["seedling", "vegetative"],
+      "plant_parts": ["leaf", "seedling"],
+      "urgency": "yellow",
+      "photo_url": "/images/pest_aphids_jassids.png",
+      "symptom_clue_photo_url": "/images/pest_aphids_jassids.png",
+      "name": {
+        "te": "పేనుబంక మరియు పచ్చదోమ (రసం పీల్చే పురుగులు)",
+        "hi": "माहू और फुदका (रस चूसने वाले कीट)",
+        "en": "Aphids and Jassids (Sucking Pests)"
+      },
+      "short_summary": {
+        "te": "ఆకుల అంచులు పసుపు లేదా ఎరుపు రంగులోకి మారి కిందికి ముడుచుకుంటాయి. ఆకుల కింద చిన్న పురుగులు ఉంటాయి.",
+        "hi": "पत्तों के किनारे पीले या लाल होकर नीचे मुड़ते हैं। नीचे छोटे हरे या काले कीट दिखते हैं।",
+        "en": "Leaf edges turn yellow or reddish and curl downward from tiny green or dark insects underneath."
+      },
+      "visual_keywords": ["hopper burn", "yellow leaf margin", "aphids cluster", "jassid", "downward curl"],
+      "symptom_questions": [
+        {
+          "id": "q_aj_edge",
+          "text": {
+            "te": "ఆకుల అంచులు పసుపుగా లేదా ఎరుపుగా మారి కిందికి వంగుతున్నాయా?",
+            "hi": "क्या पत्तों के किनारे पीले या लाल होकर नीचे मुड़ रहे हैं?",
+            "en": "Are leaf edges turning yellow or red and curling downward?"
+          },
+          "image_url": "/images/pest_aphids_jassids.png",
+          "weight": 2.2
+        },
+        {
+          "id": "q_aj_bugs",
+          "text": {
+            "te": "లేత ఆకుల కింద చిన్న పచ్చ లేదా నల్ల పురుగుల గుంపులు ఉన్నాయా?",
+            "hi": "क्या कोमल पत्तों के नीचे छोटे हरे या काले कीटों के झुंड हैं?",
+            "en": "Do you see clusters of tiny green or dark insects under young leaves?"
+          },
+          "image_url": "/images/part_seedling.png",
+          "weight": 1.6
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_neem.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "ప్రారంభ దశలో వేప ఆధారిత పిచికారీ గురించి అధికారిని అడగండి.",
+            "hi": "शुरुआती असर में नीम आधारित छिड़काव के बारे में अधिकारी से पूछें।",
+            "en": "For early infestations, ask the officer about neem-based spray."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పొలం గట్లపై ఉన్న కలుపు మొక్కలను తీసివేయండి.",
+            "hi": "खेत की मेड़ों से खरपतवार हटा दें।",
+            "en": "Clear weeds on field borders where these insects hide."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "నారుమొక్కలు బలహీనంగా మారితే 1800-180-1551 కు కాల్ చేయండి.",
+            "hi": "नन्हे पौधे कमज़ोर हों तो 1800-180-1551 पर कॉल करें।",
+            "en": "Call 1800-180-1551 if young plants look stunted."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_aj_clean",
+          "name": {
+            "te": "కలుపు తొలగింపు మరియు పొలం పర్యవేక్షణ",
+            "hi": "खरपतवार हटाना और जाँच",
+            "en": "Border weed removal and monitoring"
+          },
+          "category": "cultural",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard IPM practice",
+          "spoken_text": {
+            "te": "పొలం చుట్టూ కలుపు తీసి, ఆరోగ్యకరమైన మిత్ర పురుగులను కాపాడండి.",
+            "hi": "खेत के आसपास खरपतवार हटाएँ और लाभदायक कीटों को बचाएँ।",
+            "en": "Remove weeds and avoid unnecessary early chemical sprays."
+          }
+        },
+        {
+          "id": "tr_aj_chem",
+          "name": {
+            "te": "అధికారి సూచించిన రసం పీల్చే పురుగు మందు",
+            "hi": "अधिकारी द्वारा बताई कीटनाशक दवाई",
+            "en": "Officer-advised sucking-pest insecticide"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Requires agronomist verification",
+          "spoken_text": {
+            "te": "మందు మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "दवाई की मात्रा अधिकारी से पूछें।",
+            "en": "Verify any chemical spray dosage with the officer."
+          }
+        }
+      ],
+      "escalate_when": ["severe_hopper_burn"]
+    },
+    {
+      "id": "thrips",
+      "type": "pest",
+      "stage": ["seedling", "vegetative"],
+      "plant_parts": ["leaf", "seedling"],
+      "urgency": "green",
+      "photo_url": "/images/pest_thrips.png",
+      "symptom_clue_photo_url": "/images/pest_thrips.png",
+      "name": {
+        "te": "తామర పురుగులు (త్రిప్స్)",
+        "hi": "थ्रिप्स कीट",
+        "en": "Thrips"
+      },
+      "short_summary": {
+        "te": "ఆకుల కింది భాగం వెండి రంగులో మెరుస్తూ, లేత ఆకులు పైకి ముడుచుకుంటాయి.",
+        "hi": "पत्तों की निचली सतह चाँदी जैसी चमकती है और नए पत्ते ऊपर मुड़ते हैं।",
+        "en": "Undersides of leaves turn silvery and young leaves curl slightly upward."
+      },
+      "visual_keywords": ["silvery leaf sheen", "thrips", "upward curl young leaf", "bronzing leaf"],
+      "symptom_questions": [
+        {
+          "id": "q_th_silver",
+          "text": {
+            "te": "ఆకు అడుగు భాగంలో వెండి రంగు మెరుపు లాంటి గీతలు ఉన్నాయా?",
+            "hi": "क्या पत्ते के नीचे चाँदी जैसी चमक या खरोंच दिखती है?",
+            "en": "Is there a silvery shine or scratching on the bottom of leaves?"
+          },
+          "image_url": "/images/pest_thrips.png",
+          "weight": 2.3
+        },
+        {
+          "id": "q_th_dry",
+          "text": {
+            "te": "ఇటీవల పొడి, వేడి వాతావరణం ఉందా?",
+            "hi": "क्या हाल में मौसम सूखा और गर्म रहा है?",
+            "en": "Has the weather been hot and dry recently?"
+          },
+          "image_url": "/images/part_seedling.png",
+          "weight": 1.0
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_trap.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "తామర పురుగులను గుర్తించడానికి నీలం లేదా పసుపు జిగురు అట్టలు పెట్టండి.",
+            "hi": "थ्रिप्स के लिए खेत में नीले या पीले चिपचिपे कार्ड लगाएँ।",
+            "en": "Use blue or yellow sticky traps to monitor and catch thrips."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_water.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "ఎక్కువ వేడిగా ఉన్నప్పుడు మొక్కలకు సమయానికి నీరు పెట్టండి.",
+            "hi": "गर्म और सूखे दिनों में समय पर हल्की सिंचाई करें।",
+            "en": "Give timely irrigation during hot, dry spells to help seedlings recover."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_photo.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వారం తర్వాత కొత్త ఆకులను మళ్ళీ ఫోటో తీసి చూడండి.",
+            "hi": "एक हफ्ते बाद नए पत्तों की फिर से फोटो लेकर देखें।",
+            "en": "Check new leaves again in a few days with another photo."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_th_trap",
+          "name": {
+            "te": "నీలం/పసుపు జిగురు అట్టలు మరియు నీరు",
+            "hi": "नीले/पीले चिपचिपे ट्रैप और सिंचाई",
+            "en": "Blue or yellow sticky traps and timely irrigation"
+          },
+          "category": "biological",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard low-impact IPM practice",
+          "spoken_text": {
+            "te": "జిగురు అట్టలు పెట్టి మొక్కలకు నీటి లోటు లేకుండా చూసుకోండి.",
+            "hi": "चिपचिपे कार्ड लगाएँ और पौधों को पानी की कमी न होने दें।",
+            "en": "Monitor with sticky traps and avoid drought stress."
+          }
+        },
+        {
+          "id": "tr_th_chem",
+          "name": {
+            "te": "అవసరమైతే అధికారి సూచించిన మందు",
+            "hi": "ज़रूरत हो तो अधिकारी द्वारा बताई दवाई",
+            "en": "Officer-advised spray if infestation persists"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Requires agronomist verification",
+          "spoken_text": {
+            "te": "మందు మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "दवाई की मात्रा अधिकारी से पूछें।",
+            "en": "Only apply a spray after confirming the dose with an officer."
+          }
+        }
+      ],
+      "escalate_when": ["seedling_growing_point_damaged"]
+    },
+    {
+      "id": "american_bollworm",
+      "type": "pest",
+      "stage": ["flowering_boll"],
+      "plant_parts": ["boll", "leaf"],
+      "urgency": "red",
+      "photo_url": "/images/pest_american_bollworm.png",
+      "symptom_clue_photo_url": "/images/pest_american_bollworm.png",
+      "name": {
+        "te": "శనగ పచ్చ పురుగు (అమెరికన్ బాల్‌వార్మ్)",
+        "hi": "अमेरिकन सुंडी (हेलिकोवर्पा)",
+        "en": "American Bollworm"
+      },
+      "short_summary": {
+        "te": "పచ్చ లేదా గోధుమ రంగు పురుగు కాయల్లో గుండ్రని రంధ్రాలు చేసి లోపల తింటుంది.",
+        "hi": "हरी या भूरी सुंडी टिंडों में गोल छेद करके अंदर का हिस्सा खा जाती है।",
+        "en": "Green or brown caterpillars chew neat round holes in bolls and buds."
+      },
+      "visual_keywords": ["round hole in boll", "green caterpillar boll", "frass outside boll", "american bollworm", "helicoverpa"],
+      "symptom_questions": [
+        {
+          "id": "q_abw_hole",
+          "text": {
+            "te": "కాయలపై గుండ్రని రంధ్రాలు, బయట పురుగు విసర్జన కనిపిస్తోందా?",
+            "hi": "क्या टिंडों पर गोल छेद और बाहर कीट का कचरा दिख रहा है?",
+            "en": "Are there neat round holes in the bolls with droppings nearby?"
+          },
+          "image_url": "/images/pest_american_bollworm.png",
+          "weight": 2.5
+        },
+        {
+          "id": "q_abw_worm",
+          "text": {
+            "te": "మొగ్గ లేదా కాయ దగ్గర పచ్చ లేదా గోధుమ రంగు పురుగు కనిపించిందా?",
+            "hi": "क्या कली या टिंडे के पास हरी या भूरी सुंडी दिखी है?",
+            "en": "Have you seen a green or brown caterpillar near the buds or bolls?"
+          },
+          "image_url": "/images/part_boll.png",
+          "weight": 1.8
+        }
+      ],
+      "action_steps": [
+        {
+          "step_number": 1,
+          "image_url": "/images/step_trap.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పురుగులను పట్టుకోవడానికి ఫెరమోన్ ట్రాప్‌లు మరియు పక్షుల స్టాండ్లు పెట్టండి.",
+            "hi": "पतंगों के लिए फेरोमोन ट्रैप और पक्षियों के बैठने की लकड़ियाँ लगाएँ।",
+            "en": "Set up pheromone traps and wooden perches for insect-eating birds."
+          }
+        },
+        {
+          "step_number": 2,
+          "image_url": "/images/step_remove.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "పెద్ద పురుగులను చేతితో ఏరి నాశనం చేసి, రంధ్రం ఉన్న కాయలను వేరు చేయండి.",
+            "hi": "बड़ी सुंडियों को हाथ से चुनकर नष्ट करें और छेद वाले टिंडे हटाएँ।",
+            "en": "Hand-pick large caterpillars and remove badly bored bolls."
+          }
+        },
+        {
+          "step_number": 3,
+          "image_url": "/images/step_call_expert.png",
+          "is_safety_step": false,
+          "spoken_text": {
+            "te": "వెంటనే 1800-180-1551 కు కాల్ చేసి సరైన నియంత్రణ తెలుసుకోండి.",
+            "hi": "तुरंत 1800-180-1551 पर कॉल करके सही उपाय जानें।",
+            "en": "Call 1800-180-1551 right away for safe control guidance."
+          }
+        }
+      ],
+      "treatments": [
+        {
+          "id": "tr_abw_ipm",
+          "name": {
+            "te": "ఫెరమోన్ ట్రాప్‌లు మరియు పక్షుల స్టాండ్లు",
+            "hi": "फेरोमोन ट्रैप और बर्ड पर्च",
+            "en": "Pheromone traps and bird perches"
+          },
+          "category": "biological",
+          "is_chemical": false,
+          "dosage": null,
+          "needs_expert_review": false,
+          "source_note": "Standard IPM approach",
+          "spoken_text": {
+            "te": "పక్షుల స్టాండ్లు మరియు ఫెరమోన్ ట్రాప్‌లు పెట్టి పురుగులను తగ్గించండి.",
+            "hi": "पक्षी बैठने की डंडियाँ और फेरोमोन ट्रैप लगाकर कीट कम करें।",
+            "en": "Use bird perches and pheromone traps to cut moth numbers."
+          }
+        },
+        {
+          "id": "tr_abw_chem",
+          "name": {
+            "te": "అధికారి సిఫార్సు చేసిన పురుగుమందు",
+            "hi": "अधिकारी द्वारा बताई कीटनाशक दवाई",
+            "en": "Officer-prescribed caterpillar spray"
+          },
+          "category": "chemical",
+          "is_chemical": true,
+          "dosage": "EXPERT_REVIEW_REQUIRED",
+          "needs_expert_review": true,
+          "source_note": "Mandatory agronomist dosage check",
+          "spoken_text": {
+            "te": "పురుగుమందు మోతాదు కోసం అధికారిని అడగండి.",
+            "hi": "कीटनाशक की मात्रा अधिकारी से पूछें।",
+            "en": "Ask the agricultural officer before applying any chemical spray."
+          }
+        }
+      ],
+      "escalate_when": ["always_red_urgency", "bored_bolls"]
+    }
+  ]
+}

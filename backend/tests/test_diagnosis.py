@@ -100,3 +100,62 @@ def test_qa_flow_end_to_end(tmp_path: Path, monkeypatch) -> None:
     assert result is not None
     assert result["confidence_tier"] in {"high", "medium"}
     assert "1800-180-1551" in result["full_spoken_script"]
+
+
+def test_dark_blurry_photo_returns_low_confidence_and_escalates(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.setenv("DEMO_MOCK_MODE", "true")
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "dark.db"))
+    client = TestClient(create_app())
+
+    dark_img = Image.new("RGB", (64, 64), (5, 5, 5))
+    buf = BytesIO()
+    dark_img.save(buf, format="PNG")
+
+    res = client.post(
+        "/api/diagnose/photo",
+        data={"language": "en", "plant_part": "leaf"},
+        files={"photo": ("sample.png", buf.getvalue(), "image/png")},
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["confidence_tier"] == "low"
+    assert body["needs_another_photo"] is True
+    assert body["should_escalate"] is True
+
+    escalations = client.get("/api/staff/escalations").json()["escalations"]
+    assert len(escalations) == 1
+    assert escalations[0]["reason"] == "low_confidence"
+
+
+def test_staff_escalation_update_and_kb_validation(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.setenv("DEMO_MOCK_MODE", "true")
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "staff.db"))
+    client = TestClient(create_app())
+
+    esc = client.post(
+        "/api/escalations",
+        json={
+            "session_id": "cs-staff-check",
+            "reason": "farmer_tapped_kcc_button",
+            "language": "te",
+            "channel": "web_voice",
+        },
+    )
+    assert esc.status_code == 200
+    esc_id = esc.json()["escalation_id"]
+
+    updated = client.patch(
+        f"/api/staff/escalations/{esc_id}",
+        json={"status": "resolved", "notes": "Called farmer back with advice."},
+    )
+    assert updated.status_code == 200
+    assert updated.json()["status"] == "resolved"
+    assert updated.json()["notes"] == "Called farmer back with advice."
+
+    # Invalid KB JSON must be rejected with 422
+    bad_kb = client.put("/api/staff/kb", json={"invalid": True})
+    assert bad_kb.status_code == 422

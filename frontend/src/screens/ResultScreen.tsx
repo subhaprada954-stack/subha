@@ -100,7 +100,7 @@ export function ResultScreen({
         <img
           src={result.photo_url}
           alt={result.name}
-          className="mx-auto aspect-square max-h-56 w-full rounded-2xl object-contain"
+          className="mx-auto aspect-square max-h-60 w-full max-w-[260px] rounded-2xl object-cover shadow"
         />
         <h1 className="mt-3 text-center text-2xl font-black text-[#111827]">
           {result.name}

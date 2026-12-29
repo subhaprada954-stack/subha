@@ -31,19 +31,19 @@ Use this script to showcase **zero-literacy UX**, **safety guardrails**, **phone
   - Simple spoken confidence dots (*"I am very sure about this problem"*).
   - Step-by-step **one picture per step** spoken carousel (use Next/Prev arrows).
   - **Amber shield card**: Chemical dosage is marked `needs_expert_review` — **never read aloud**, directing the farmer to `1800-180-1551`.
-- Tap **Safety Rules** to play the 6-card pictorial + spoken pesticide safety checklist.
+- When the diagnosis summary finishes speaking on a chemical treatment, the **6-step one-picture-per-step Safety Rules** viewer auto-opens and speaks each rule aloud (with big Previous / Repeat / Next arrows and quick-tap icon strip). You can also tap the red **Safety Rules** button anytime to replay it.
 
 ### Scene 3 — Camera / Photo Diagnosis (1:15 – 1:50)
 - Go back Home → tap **Photo**.
-- Either hold a cotton image up to the webcam, upload a file, or tap one of the **built-in demo sample cards** (e.g., *Bacterial Blight* or *Leaf Curl*).
-- Tap the giant green tick (**Use Photo**).
+- Either hold a cotton image up to the webcam, upload a file, or tap one of the **built-in demo sample cards** (*American Bollworm*, *Aphids & Jassids*, or *Bacterial Blight*).
+- Listen for the automatic spoken confirmation prompt, then tap the giant green tick (**Use Photo**).
 - Watch the **Thinking** animation, then hear the spoken result.
 - **Say**: *"In live mode with `GEMINI_API_KEY` set in `.env`, Gemini Vision classifies the photo strictly against our allowed JSON catalog — it can never invent a chemical or dosage."*
 
 ### Scene 4 — Basic Phone Call Simulator (1:50 – 2:25)
 - Go back Home → tap **Call**.
 - Explain: *"This simulates a farmer calling from a basic feature phone with zero internet or smartphone. Behind the scenes it runs the exact same state machine that our isolated Twilio and Exotel webhooks use."*
-- Press **1** (Telugu) → **4** (Boll) → **1** (Yes) → **1** (Yes) to hear the full voice IVR diagnosis.
+- Press **1** (Telugu) → **4** (Boll) → **\*** (Repeat the question) → **1** (Yes) → **1** (Yes) to hear the full voice IVR diagnosis.
 - Press **0** to trigger transfer to **Kisan Call Centre `1800-180-1551`**.
 
 ### Scene 5 — Staff Dashboard & Safety Audit (2:25 – 3:00)
@@ -60,4 +60,4 @@ Use this script to showcase **zero-literacy UX**, **safety guardrails**, **phone
 ### Bonus Verification Note (Optional Q&A)
 If a judge asks *"How do you guarantee the AI doesn't hallucinate pesticide dosages?"*:
 - Open `backend/app/services/safety.py` — explain that **every** diagnosis (web, photo, simulator, Twilio, Exotel) passes through `build_safe_result()`, which redacts unverified dosages before speech synthesis.
-- Mention the automated test suite (`python -m pytest -v` — 9/9 passing).
+- Mention the automated test suite (`python -m pytest -v` — 12/12 passing, including an audit across all 14 KB entries in Telugu, Hindi, and English).

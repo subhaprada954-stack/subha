@@ -138,7 +138,7 @@ class ConversationEngine:
         if dtmf == "0" or any(w in norm for w in VOICE_EXPERT_WORDS):
             return self._escalate(sid, channel, lang, state, reason="caller_pressed_expert")
 
-        if dtmf == "9" or any(w in norm for w in VOICE_REPEAT_WORDS):
+        if dtmf in {"9", "*"} or any(w in norm for w in VOICE_REPEAT_WORDS):
             prompt = state.get("last_prompt") or IVR_PROMPTS["welcome_multilingual"][lang]
             self._db.add_turn(sid, "assistant", prompt, {"stage": stage, "repeated": True})
             return EngineReply(

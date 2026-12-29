@@ -38,7 +38,7 @@ export function QuestionScreen({
         <img
           src={question.image_url}
           alt=""
-          className="mx-auto aspect-square max-h-64 w-full rounded-2xl object-contain"
+          className="mx-auto aspect-square max-h-64 w-full max-w-[260px] rounded-2xl object-cover"
         />
         <p className="mt-3 text-center text-2xl font-black leading-snug text-[#111827]">
           {question.text}

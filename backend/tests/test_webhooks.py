@@ -28,6 +28,11 @@ def test_call_simulator_full_flow_and_escalation(tmp_path: Path, monkeypatch) ->
     assert r2.status_code == 200
     assert r2.json()["stage"] == "qa"
 
+    # Press * to repeat the current question
+    repeated = client.post("/api/call-sim/turn", json={"session_id": sid, "dtmf": "*"}).json()
+    assert repeated["stage"] == "qa"
+    assert repeated["spoken_text"] == r2.json()["spoken_text"]
+
     # Answer yes/yes/yes until result
     curr = r2.json()
     for _ in range(5):

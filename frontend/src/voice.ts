@@ -63,6 +63,13 @@ export interface SpeakCallbacks {
   onBlocked?: () => void;
 }
 
+export function hasBrowserVoiceForLang(language: Language): boolean {
+  if (!("speechSynthesis" in window)) return false;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return true; // Voices may still be loading asynchronously
+  return voices.some((v) => v.lang.toLowerCase().startsWith(language));
+}
+
 export async function speakText(
   text: string,
   language: Language,
@@ -77,12 +84,15 @@ export async function speakText(
     return;
   }
 
-  // Optional backend MP3 TTS (e.g., gTTS in live mode)
-  if (preferBackendTts) {
-    const ttsRes = await requestBackendTts(cleaned, language);
-    if (token !== speechRunToken) return;
-    if (ttsRes.audio_data_url) {
-      try {
+  // Use backend MP3 TTS (e.g., gTTS in live mode) when explicitly preferred
+  // OR when the browser lacks a local voice pack for Telugu/Hindi.
+  const shouldTryBackendTts =
+    preferBackendTts || (language !== "en" && !hasBrowserVoiceForLang(language));
+  if (shouldTryBackendTts) {
+    try {
+      const ttsRes = await requestBackendTts(cleaned, language);
+      if (token !== speechRunToken) return;
+      if (ttsRes.audio_data_url) {
         const audio = new Audio(ttsRes.audio_data_url);
         activeAudio = audio;
         audio.onended = () => {
@@ -92,12 +102,16 @@ export async function speakText(
           if (token === speechRunToken) callbacks?.onEnd?.();
         };
         callbacks?.onStart?.();
-        await audio.play();
-        return;
-      } catch {
-        callbacks?.onBlocked?.();
-        return;
+        try {
+          await audio.play();
+          return;
+        } catch {
+          callbacks?.onBlocked?.();
+          return;
+        }
       }
+    } catch {
+      // Fall back gracefully to browser Web Speech API
     }
   }
 
@@ -163,7 +177,8 @@ export async function speakSequence(
     onItemStart?: (idx: number) => void;
     onDone?: () => void;
     onBlocked?: () => void;
-  }
+  },
+  preferBackendTts = false
 ): Promise<void> {
   stopAllSpeech();
   const token = speechRunToken;
@@ -171,12 +186,17 @@ export async function speakSequence(
   for (let i = 0; i < items.length; i += 1) {
     if (token !== speechRunToken || blocked) break;
     callbacks?.onItemStart?.(i);
-    await speakText(items[i].text, items[i].language, {
-      onBlocked: () => {
-        blocked = true;
-        callbacks?.onBlocked?.();
+    await speakText(
+      items[i].text,
+      items[i].language,
+      {
+        onBlocked: () => {
+          blocked = true;
+          callbacks?.onBlocked?.();
+        },
       },
-    });
+      preferBackendTts
+    );
   }
   if (!blocked && token === speechRunToken) {
     callbacks?.onDone?.();

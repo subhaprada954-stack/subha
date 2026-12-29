@@ -79,7 +79,7 @@ export default function App() {
     }
   }
 
-  function say(text: string, lang: Language = language) {
+  function say(text: string, lang: Language = language, onDone?: () => void) {
     lastPromptRef.current = { text, lang };
     setVoiceState("speaking");
     void speakText(
@@ -91,7 +91,10 @@ export default function App() {
           setShowUnlock(false);
           setVoiceState("speaking");
         },
-        onEnd: () => setVoiceState("idle"),
+        onEnd: () => {
+          setVoiceState("idle");
+          onDone?.();
+        },
         onBlocked: () => {
           setVoiceState("idle");
           if (!audioUnlocked) setShowUnlock(true);
@@ -117,7 +120,8 @@ export default function App() {
           setVoiceState("idle");
           setShowUnlock(true);
         },
-      }
+      },
+      preferBackendTts
     );
   }
 
@@ -192,6 +196,17 @@ export default function App() {
     }
   }
 
+  function announceDiagnosisResult(res: SafeDiagnosisResult) {
+    setResult(res);
+    navigate("result");
+    say(res.full_spoken_script, language, () => {
+      if (res.requires_safety_warning && res.safety_checklist.length > 0) {
+        setSafetyOpen(true);
+        speakSafetyAll(res);
+      }
+    });
+  }
+
   async function handleAnswer(answer: "yes" | "no" | "skip") {
     if (!plantPart || !question) return;
     setVoiceState("thinking");
@@ -208,9 +223,7 @@ export default function App() {
       setSessionId(data.session_id);
       setAnswers(data.answers_so_far);
       if (data.done && data.result) {
-        setResult(data.result);
-        navigate("result");
-        say(data.result.full_spoken_script, language);
+        announceDiagnosisResult(data.result);
       } else if (data.question) {
         setQuestion(data.question);
         say(`${data.question.text} ${UI_PROMPTS.yesNoHint[language]}`, language);
@@ -231,9 +244,7 @@ export default function App() {
         sessionId,
       });
       setSessionId(res.session_id);
-      setResult(res);
-      navigate("result");
-      say(res.full_spoken_script, language);
+      announceDiagnosisResult(res);
     } catch {
       setVoiceState("idle");
       say(UI_PROMPTS.kccCallPrompt[language], language);
@@ -300,13 +311,17 @@ export default function App() {
       { text: UI_PROMPTS.safetyPrompt[language], language },
       ...res.safety_checklist.map((item) => ({ text: item.spoken_text, language })),
     ];
-    void speakSequence(items, {
-      onItemStart: (idx) => setSafetyActiveIdx(idx > 0 ? idx - 1 : null),
-      onDone: () => {
-        setSafetyActiveIdx(null);
-        setVoiceState("idle");
+    void speakSequence(
+      items,
+      {
+        onItemStart: (idx) => setSafetyActiveIdx(idx > 0 ? idx - 1 : null),
+        onDone: () => {
+          setSafetyActiveIdx(null);
+          setVoiceState("idle");
+        },
       },
-    });
+      preferBackendTts
+    );
   }
 
   if (screen === "staff") {

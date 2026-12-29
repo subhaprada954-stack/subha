@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, Check, ImagePlus, RotateCcw } from "lucide-react";
-import { UI_LABELS } from "../i18n";
+import { UI_LABELS, UI_PROMPTS } from "../i18n";
 import type { Language, PlantPart } from "../types";
 
 interface CameraScreenProps {
@@ -10,12 +10,12 @@ interface CameraScreenProps {
 }
 
 const DEMO_SAMPLES: Array<{ label: string; url: string; fileName: string; part: PlantPart }> = [
-  { label: "Pink Bollworm", url: "/images/pest_pink_bollworm.png", fileName: "pink_bollworm.png", part: "boll" },
-  { label: "Leaf Curl", url: "/images/dis_leaf_curl.png", fileName: "cotton_leaf_curl.png", part: "leaf" },
+  { label: "American Bollworm", url: "/images/pest_american_bollworm.png", fileName: "american_bollworm.png", part: "boll" },
+  { label: "Aphids & Jassids", url: "/images/pest_aphids_jassids.png", fileName: "aphids_jassids.png", part: "leaf" },
   { label: "Bacterial Blight", url: "/images/dis_bacterial_blight.png", fileName: "bacterial_blight_leaf.png", part: "leaf" },
 ];
 
-export function CameraScreen({ language, onConfirmPhoto }: CameraScreenProps) {
+export function CameraScreen({ language, onConfirmPhoto, onPromptChange }: CameraScreenProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -76,6 +76,7 @@ export function CameraScreen({ language, onConfirmPhoto }: CameraScreenProps) {
       setPendingFile(file);
       setPendingPart(undefined);
       setPreviewUrl(URL.createObjectURL(file));
+      onPromptChange(UI_PROMPTS.confirmPhotoPrompt[language]);
     }, "image/jpeg", 0.92);
   }
 
@@ -85,6 +86,7 @@ export function CameraScreen({ language, onConfirmPhoto }: CameraScreenProps) {
     setPendingFile(file);
     setPendingPart(undefined);
     setPreviewUrl(URL.createObjectURL(file));
+    onPromptChange(UI_PROMPTS.confirmPhotoPrompt[language]);
   }
 
   async function pickDemoSample(sample: (typeof DEMO_SAMPLES)[number]) {
@@ -94,6 +96,7 @@ export function CameraScreen({ language, onConfirmPhoto }: CameraScreenProps) {
     setPendingFile(file);
     setPendingPart(sample.part);
     setPreviewUrl(sample.url);
+    onPromptChange(UI_PROMPTS.confirmPhotoPrompt[language]);
   }
 
   if (previewUrl && pendingFile) {
@@ -103,7 +106,7 @@ export function CameraScreen({ language, onConfirmPhoto }: CameraScreenProps) {
           <img
             src={previewUrl}
             alt="Captured cotton plant"
-            className="mx-auto aspect-square max-h-80 w-full rounded-2xl object-contain"
+            className="mx-auto aspect-square max-h-80 w-full rounded-2xl object-cover"
           />
         </div>
 
@@ -122,6 +125,7 @@ export function CameraScreen({ language, onConfirmPhoto }: CameraScreenProps) {
             onClick={() => {
               setPreviewUrl(null);
               setPendingFile(null);
+              onPromptChange(UI_PROMPTS.cameraPrompt[language]);
             }}
             className="sunlight-card flex h-28 flex-col items-center justify-center rounded-3xl border-4 border-[#92400E] bg-[#D97706] text-white"
           >

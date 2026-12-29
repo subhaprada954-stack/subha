@@ -74,3 +74,35 @@ def test_low_confidence_prompts_another_photo_and_escalates() -> None:
     assert result.should_escalate is True
     assert result.escalation_reason == "low_confidence"
     assert result.treatments == []
+
+
+def test_all_kb_entries_never_leak_unreviewed_dosages_in_any_language() -> None:
+    kb = KnowledgeBaseService(KB_PATH)
+    doc = kb.get_doc()
+
+    for entry in doc.entries:
+        unreviewed_dosages = [
+            t.dosage
+            for t in entry.treatments
+            if t.needs_expert_review and t.dosage and t.dosage.strip()
+        ]
+        for lang in ("te", "hi", "en"):
+            result = build_safe_result(
+                session_id=f"audit-{entry.id}-{lang}",
+                kb_doc=doc,
+                entry=entry,
+                confidence_tier="high",
+                language=lang,
+                plant_part=entry.plant_parts[0],
+                mode="mock",
+            )
+            assert "EXPERT_REVIEW_REQUIRED" not in result.full_spoken_script
+            for bad_dose in unreviewed_dosages:
+                assert bad_dose not in result.full_spoken_script
+            for tr in result.treatments:
+                if tr.needs_expert_review:
+                    assert tr.dosage_display is None
+                    assert tr.dosage_withheld_for_review is True
+            if any(t.is_chemical for t in entry.treatments):
+                assert result.requires_safety_warning is True
+                assert len(result.safety_checklist) == 6
